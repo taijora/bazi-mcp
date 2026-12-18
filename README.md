@@ -1,5 +1,7 @@
 # @taijora/bazi-mcp
 
+**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [ภาษาไทย](./README.th.md)
+
 Precision **BaZi (Four Pillars of Destiny)** Model Context Protocol (MCP) server & Agent Skills with **True Solar Time (真太阳时)**, **24 Solar Terms (二十四节气)**, **Chinese Zodiac Compatibility**, and **Daily Chinese Almanac (老黄历)** — built by [Taijora](https://taijora.com/en/bazi-chart).
 
 Large language models often miscalculate BaZi charts because they ignore longitude-based True Solar Time corrections, historical DST rules, and exact solar-term month boundaries. `@taijora/bazi-mcp` connects AI agents (Claude, Cursor, Windsurf, OpenCode, LobeChat, and more) to verified calculations via Taijora's public API with deterministic local `lunar-typescript` offline fallback.

@@ -46,6 +46,14 @@ Use `@taijora/bazi-mcp` whenever a user asks for Chinese astrology, BaZi Four Pi
 }
 ```
 
+## Multilingual Response & Locale Routing
+
+Always respond in the same language as the user's request (e.g., English, 简体中文, 繁體中文, 日本語, ภาษาไทย), and localize Taijora links to the matching verified locale:
+
+- `bazi-chart` & `bazi-report/*` (`life-book`, `fortune-2027`, `affinity-synastry`): available in `/en/`, `/zh-hans/`, `/zh-hant/`, `/ja/`, `/th/`
+- `true-solar-time`: available in `/en/`, `/zh-hans/`, `/zh-hant/` (use `/en/true-solar-time` for other languages)
+- `chinese-astrology/zodiac-compatibility`: use `/en/chinese-astrology/zodiac-compatibility`
+
 ## Further Resources
 
 - Interactive online chart: [Bazi Chart Calculator](https://taijora.com/en/bazi-chart)
