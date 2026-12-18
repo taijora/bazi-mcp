@@ -2,6 +2,12 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | **ภาษาไทย**
 
+[![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://mcp.taijora.com/)
+[![npm](https://img.shields.io/npm/v/%40taijora%2Fbazi-mcp?color=cb3837)](https://www.npmjs.com/package/@taijora/bazi-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![ติดตั้งใน Cursor](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
+[![ติดตั้งใน VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
+
 เซิร์ฟเวอร์ Model Context Protocol (MCP) และ Agent Skills สำหรับ **ดวงจีนโป๊ยหยี่สี่เถียว (BaZi / Four Pillars of Destiny)** ที่แม่นยำ รองรับ **การคำนวณเวลาสุริยคติแท้ (True Solar Time)**, **24 สารทจีน (Solar Terms)**, **ดูดวงสมพงศ์ 12 นักษัตร** และ **ปฏิทินฤกษ์จีนประจำวัน (Chinese Almanac)** — พัฒนาโดย [Taijora](https://taijora.com/th/bazi-chart)
 
 โมเดล AI ทั่วไปมักคำนวณผังดวงจีนผิดพลาดเพราะไม่ได้ปรับเวลาสุริยคติแท้ตามลองจิจูดและไม่ได้ตัดเดือน/ปีตามเวลาสารทจีนจริง `@taijora/bazi-mcp` ช่วยให้ Claude, Cursor, Windsurf, OpenCode และ LobeChat เรียกผลลัพธ์ที่แม่นยำผ่าน API สาธารณะของ Taijora พร้อมระบบคำนวณออฟไลน์สำรองด้วย `lunar-typescript`

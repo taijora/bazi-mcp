@@ -2,6 +2,12 @@
 
 **English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [ภาษาไทย](./README.th.md)
 
+[![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://mcp.taijora.com/)
+[![npm](https://img.shields.io/npm/v/%40taijora%2Fbazi-mcp?color=cb3837)](https://www.npmjs.com/package/@taijora/bazi-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
+[![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
+
 Precision **BaZi (Four Pillars of Destiny)** Model Context Protocol (MCP) server & Agent Skills with **True Solar Time (真太阳时)**, **24 Solar Terms (二十四节气)**, **Chinese Zodiac Compatibility**, and **Daily Chinese Almanac (老黄历)** — built by [Taijora](https://taijora.com/en/bazi-chart).
 
 Large language models often miscalculate BaZi charts because they ignore longitude-based True Solar Time corrections, historical DST rules, and exact solar-term month boundaries. `@taijora/bazi-mcp` connects AI agents (Claude, Cursor, Windsurf, OpenCode, LobeChat, and more) to verified calculations via Taijora's public API with deterministic local `lunar-typescript` offline fallback.

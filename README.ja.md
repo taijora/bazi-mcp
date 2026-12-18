@@ -2,6 +2,12 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | **日本語** | [ภาษาไทย](./README.th.md)
 
+[![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://mcp.taijora.com/)
+[![npm](https://img.shields.io/npm/v/%40taijora%2Fbazi-mcp?color=cb3837)](https://www.npmjs.com/package/@taijora/bazi-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Cursor にワンクリック追加](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
+[![VS Code にインストール](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
+
 **四柱推命（八字 / BaZi）** のための高精度 Model Context Protocol (MCP) サーバー＆ Agent Skills。**真太陽時補正（歴史的サマータイム対応）**、**二十四節気による正確な節入り境界**、**十二支相性診断**、**通書・老黄暦（吉凶日）** をサポート —— [Taijora](https://taijora.com/ja/bazi-chart) 製。
 
 一般的な LLM は、経度による真太陽時補正や正確な二十四節気（立春・節入り時刻）を無視して命式を誤計算しがちです。`@taijora/bazi-mcp` を使うことで、Claude、Cursor、Windsurf、OpenCode、LobeChat などの AI エージェントから確定的な四柱推命データ（Taijora 公開 API + `lunar-typescript` オフラインフォールバック）を安全に利用できます。

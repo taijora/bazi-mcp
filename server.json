@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.taijora/bazi-mcp",
+  "title": "Taijora BaZi MCP",
+  "description": "Precision BaZi (Four Pillars of Destiny) MCP server with True Solar Time, 24 Solar Terms, Zodiac Compatibility, and Daily Chinese Almanac.",
+  "websiteUrl": "https://taijora.com/en/bazi-chart",
+  "repository": {
+    "url": "https://github.com/taijora/bazi-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@taijora/bazi-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.taijora.com/mcp"
+    }
+  ]
+}

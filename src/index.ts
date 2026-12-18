@@ -15,6 +15,42 @@ import { resolveTrueSolarTime } from "./solarTime.js";
 
 const SERVICE_NAME = "taijora-bazi-mcp";
 const SERVICE_VERSION = "0.1.0";
+const PUBLIC_BASE_URL = "https://mcp.taijora.com";
+const REPOSITORY_URL = "https://github.com/taijora/bazi-mcp";
+const HOMEPAGE_URL = "https://taijora.com/en/bazi-chart";
+
+const TOOL_CATALOG = [
+  {
+    name: "calculate_bazi_chart",
+    title: "Calculate BaZi Four Pillars Chart",
+    description:
+      "Calculate an accurate BaZi (Four Pillars of Destiny) natal chart using 24 Solar Terms boundaries and optional True Solar Time correction. Returns Four Pillars, Day Master summary, Hidden Stems, Ten Gods, Na Yin, Five Elements balance, and 8 Luck Pillars (Da Yun).",
+  },
+  {
+    name: "calculate_true_solar_time",
+    title: "Calculate True Solar Time",
+    description:
+      "Convert local civil clock time and birth location coordinates into True Solar Time (真太阳时), including historical DST lookup via Taijora with local astronomical Equation of Time fallback.",
+  },
+  {
+    name: "get_annual_fortune_pillar",
+    title: "Get Annual Fortune Pillar",
+    description:
+      "Get the classical BaZi Annual Pillar (Liu Nian 流年干支), Five Elements, Na Yin, and exact Li Chun (Start of Spring) transition time for any target year (default 2027).",
+  },
+  {
+    name: "get_zodiac_compatibility",
+    title: "Get Chinese Zodiac Compatibility",
+    description:
+      "Analyze Chinese Zodiac compatibility by zodiac animal signs (signA/signB) or Gregorian birth dates (dateA/dateB with exact Li Chun year boundary). Evaluates Three Harmonies (San He), Six Harmonies (Liu He), Six Clashes, and Five Elements interaction.",
+  },
+  {
+    name: "get_chinese_almanac",
+    title: "Get Daily Chinese Almanac",
+    description:
+      "Query the daily Chinese Almanac (Tung Shing / 老黄历) for any Gregorian date (YYYY-MM-DD, defaults to today). Returns lunar date, Year/Month/Day GanZhi pillars, daily clash & sha (冲煞), suitable activities (宜), and activities to avoid (忌).",
+  },
+] as const;
 
 const ZODIAC_ENUM = z.enum(ZODIAC_KEYS);
 const BIRTH_DATE_SCHEMA = z.object({
@@ -23,7 +59,33 @@ const BIRTH_DATE_SCHEMA = z.object({
   day: z.number().int().min(1).max(31).describe("Birth day (1-31)"),
 });
 
-function createMcpServer(): McpServer {
+/**
+ * Privacy-safe structured invocation log written strictly to stderr
+ * (never stdout, keeping Stdio JSON-RPC frames clean). Never logs PII, birth data, or IPs.
+ */
+function logToolCall(params: {
+  transport: "stdio" | "http";
+  tool: string;
+  source: string;
+  durationMs: number;
+  ok: boolean;
+}): void {
+  if (params.transport !== "http") return;
+  console.error(
+    JSON.stringify({
+      ts: new Date().toISOString(),
+      event: "tool_call",
+      service: SERVICE_NAME,
+      transport: params.transport,
+      tool: params.tool,
+      source: params.source,
+      duration_ms: params.durationMs,
+      ok: params.ok,
+    }),
+  );
+}
+
+function createMcpServer(transportMode: "stdio" | "http"): McpServer {
   const server = new McpServer({
     name: SERVICE_NAME,
     version: SERVICE_VERSION,
@@ -31,7 +93,7 @@ function createMcpServer(): McpServer {
 
   server.tool(
     "calculate_bazi_chart",
-    "Calculate an accurate BaZi (Four Pillars of Destiny) natal chart using 24 Solar Terms boundaries and optional True Solar Time correction. Returns Four Pillars, Day Master summary, Hidden Stems, Ten Gods, Na Yin, Five Elements balance, and 8 Luck Pillars (Da Yun).",
+    TOOL_CATALOG[0].description,
     {
       year: z.number().int().min(1900).max(2100).describe("Birth year in Gregorian calendar (e.g. 1995)"),
       month: z.number().int().min(1).max(12).describe("Birth month (1-12)"),
@@ -63,8 +125,27 @@ function createMcpServer(): McpServer {
         .optional()
         .describe("Optional birth city/location label (e.g. 'Shanghai, China' or 'Los Angeles, USA')."),
     },
+    {
+      title: TOOL_CATALOG[0].title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     async (args) => {
+      const start = Date.now();
       const result = await buildBaziChartAsync(args);
+      const source = result.officialInsights
+        ? "taijora-api+local"
+        : result.inputSummary.trueSolarTimeDetails?.source ?? "local-lunar";
+      logToolCall({
+        transport: transportMode,
+        tool: "calculate_bazi_chart",
+        source,
+        durationMs: Date.now() - start,
+        ok: true,
+      });
+
       const tstLine =
         result.inputSummary.trueSolarTimeApplied && result.inputSummary.trueSolarTimeDetails
           ? `${result.inputSummary.trueSolarTimeDetails.trueSolarTime} (offset ${result.inputSummary.trueSolarTimeDetails.totalOffsetMinutes} min, source: ${result.inputSummary.trueSolarTimeDetails.source})`
@@ -105,7 +186,7 @@ function createMcpServer(): McpServer {
 
   server.tool(
     "calculate_true_solar_time",
-    "Convert local civil clock time and birth location coordinates into True Solar Time (真太阳时), including historical DST lookup via Taijora with local astronomical Equation of Time fallback.",
+    TOOL_CATALOG[1].description,
     {
       year: z.number().int().min(1900).max(2100).describe("Year (Gregorian)"),
       month: z.number().int().min(1).max(12).describe("Month (1-12)"),
@@ -132,8 +213,24 @@ function createMcpServer(): McpServer {
         .describe("Optional standard UTC offset in hours (defaults to Math.round(longitude / 15) on local fallback)"),
       location: z.string().max(120).optional().describe("Optional city or location name"),
     },
+    {
+      title: TOOL_CATALOG[1].title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     async (args) => {
+      const start = Date.now();
       const result = await resolveTrueSolarTime(args);
+      logToolCall({
+        transport: transportMode,
+        tool: "calculate_true_solar_time",
+        source: result.source,
+        durationMs: Date.now() - start,
+        ok: true,
+      });
+
       const lines = [
         `# True Solar Time Conversion`,
         `- **Source**: ${result.source}`,
@@ -168,7 +265,7 @@ function createMcpServer(): McpServer {
 
   server.tool(
     "get_annual_fortune_pillar",
-    "Get the classical BaZi Annual Pillar (Liu Nian 流年干支), Five Elements, Na Yin, and exact Li Chun (Start of Spring) transition time for any target year (default 2027).",
+    TOOL_CATALOG[2].description,
     {
       targetYear: z
         .number()
@@ -179,8 +276,24 @@ function createMcpServer(): McpServer {
         .default(2027)
         .describe("Target year to inspect (default: 2027)"),
     },
+    {
+      title: TOOL_CATALOG[2].title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     async ({ targetYear }) => {
+      const start = Date.now();
       const summary = getAnnualPillarSummary(targetYear);
+      logToolCall({
+        transport: transportMode,
+        tool: "get_annual_fortune_pillar",
+        source: "local-lunar",
+        durationMs: Date.now() - start,
+        ok: true,
+      });
+
       const text = [
         `# ${summary.year} BaZi Annual Pillar: ${summary.annualPillar}`,
         `- **Heavenly Stem**: ${summary.stem} (${summary.stemEnglish})`,
@@ -205,15 +318,30 @@ function createMcpServer(): McpServer {
 
   server.tool(
     "get_zodiac_compatibility",
-    "Analyze Chinese Zodiac compatibility by zodiac animal signs (signA/signB) or Gregorian birth dates (dateA/dateB with exact Li Chun year boundary). Evaluates Three Harmonies (San He), Six Harmonies (Liu He), Six Clashes, and Five Elements interaction.",
+    TOOL_CATALOG[3].description,
     {
       signA: ZODIAC_ENUM.optional().describe("Person A zodiac sign (rat..pig). Provide either signA or dateA."),
       signB: ZODIAC_ENUM.optional().describe("Person B zodiac sign (rat..pig). Provide either signB or dateB."),
       dateA: BIRTH_DATE_SCHEMA.optional().describe("Person A Gregorian birth date {year, month, day} for exact Li Chun zodiac calculation."),
       dateB: BIRTH_DATE_SCHEMA.optional().describe("Person B Gregorian birth date {year, month, day} for exact Li Chun zodiac calculation."),
     },
+    {
+      title: TOOL_CATALOG[3].title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     async (args) => {
+      const start = Date.now();
       if ((!args.signA && !args.dateA) || (!args.signB && !args.dateB)) {
+        logToolCall({
+          transport: transportMode,
+          tool: "get_zodiac_compatibility",
+          source: "validation-error",
+          durationMs: Date.now() - start,
+          ok: false,
+        });
         return {
           isError: true,
           content: [
@@ -226,6 +354,14 @@ function createMcpServer(): McpServer {
       }
 
       const result = await getZodiacCompatibility(args);
+      logToolCall({
+        transport: transportMode,
+        tool: "get_zodiac_compatibility",
+        source: result.source,
+        durationMs: Date.now() - start,
+        ok: true,
+      });
+
       const text = [
         `# Chinese Zodiac Compatibility: ${result.personA.title} & ${result.personB.title}`,
         `- **Relationship Pattern**: ${result.relationLabel}`,
@@ -252,7 +388,7 @@ function createMcpServer(): McpServer {
 
   server.tool(
     "get_chinese_almanac",
-    "Query the daily Chinese Almanac (Tung Shing / 老黄历) for any Gregorian date (YYYY-MM-DD, defaults to today). Returns lunar date, Year/Month/Day GanZhi pillars, daily clash & sha (冲煞), suitable activities (宜), and activities to avoid (忌).",
+    TOOL_CATALOG[4].description,
     {
       date: z
         .string()
@@ -260,8 +396,24 @@ function createMcpServer(): McpServer {
         .optional()
         .describe("Gregorian date in YYYY-MM-DD format (defaults to today)"),
     },
+    {
+      title: TOOL_CATALOG[4].title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     async ({ date }) => {
+      const start = Date.now();
       const result = await getChineseAlmanac(date);
+      logToolCall({
+        transport: transportMode,
+        tool: "get_chinese_almanac",
+        source: result.source,
+        durationMs: Date.now() - start,
+        ok: true,
+      });
+
       const text = [
         `# Chinese Almanac (老黄历) — ${result.gregorianDate} (${result.weekday})`,
         `- **Lunar Date**: ${result.lunarDate}`,
@@ -353,12 +505,85 @@ function applyCorsHeaders(res: ServerResponse): void {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, mcp-session-id, Accept");
 }
 
+function buildDiscoveryPayload() {
+  return {
+    name: SERVICE_NAME,
+    version: SERVICE_VERSION,
+    description:
+      "Precision BaZi (Four Pillars of Destiny) MCP Server with True Solar Time, 24 Solar Terms, Zodiac Compatibility, and Daily Chinese Almanac by Taijora.",
+    transport: "streamable-http",
+    mcpEndpoint: `${PUBLIC_BASE_URL}/mcp`,
+    healthEndpoint: `${PUBLIC_BASE_URL}/health`,
+    serverCard: `${PUBLIC_BASE_URL}/.well-known/mcp/server-card.json`,
+    authentication: "none",
+    npmPackage: "@taijora/bazi-mcp",
+    repository: REPOSITORY_URL,
+    homepage: HOMEPAGE_URL,
+    tools: TOOL_CATALOG.map((t) => ({ name: t.name, title: t.title })),
+  };
+}
+
+function buildServerCardPayload() {
+  return {
+    $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    serverInfo: {
+      name: SERVICE_NAME,
+      title: "Taijora BaZi MCP",
+      version: SERVICE_VERSION,
+      description:
+        "Precision BaZi (Four Pillars of Destiny) MCP Server with True Solar Time, 24 Solar Terms, Chinese Zodiac Compatibility, and Daily Chinese Almanac.",
+      homepage: HOMEPAGE_URL,
+      repository: REPOSITORY_URL,
+    },
+    transport: {
+      type: "streamable-http",
+      endpoint: "/mcp",
+      url: `${PUBLIC_BASE_URL}/mcp`,
+    },
+    authentication: {
+      required: false,
+    },
+    capabilities: {
+      tools: true,
+      resources: false,
+      prompts: false,
+    },
+    tools: TOOL_CATALOG.map((t) => ({
+      name: t.name,
+      title: t.title,
+      description: t.description,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+      },
+    })),
+  };
+}
+
 function startHttpServer(): void {
   const port = Number(process.env.PORT || 3100);
   const limiter = new SlidingWindowRateLimiter(RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQUESTS);
 
   const httpServer = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
+
+    if (url.pathname === "/" && req.method === "GET") {
+      applyCorsHeaders(res);
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify(buildDiscoveryPayload(), null, 2));
+      return;
+    }
+
+    if (url.pathname === "/.well-known/mcp/server-card.json" && req.method === "GET") {
+      applyCorsHeaders(res);
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      });
+      res.end(JSON.stringify(buildServerCardPayload(), null, 2));
+      return;
+    }
 
     if (url.pathname === "/health" && req.method === "GET") {
       res.writeHead(200, { "Content-Type": "application/json" });
@@ -409,7 +634,7 @@ function startHttpServer(): void {
         return;
       }
 
-      const mcpServer = createMcpServer();
+      const mcpServer = createMcpServer("http");
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
       });
@@ -456,7 +681,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const server = createMcpServer();
+  const server = createMcpServer("stdio");
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }

@@ -2,6 +2,12 @@
 
 [English](./README.md) | **简体中文** | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [ภาษาไทย](./README.th.md)
 
+[![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://mcp.taijora.com/)
+[![npm](https://img.shields.io/npm/v/%40taijora%2Fbazi-mcp?color=cb3837)](https://www.npmjs.com/package/@taijora/bazi-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![一键安装到 Cursor](https://img.shields.io/badge/Cursor-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
+[![安装到 VS Code](https://img.shields.io/badge/VS%20Code-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
+
 精准的 **八字排盘（四柱命理）** Model Context Protocol (MCP) 服务器与 Agent Skills，支持 **真太阳时校正（含历史夏令时）**、**二十四节气交节边界**、**十二生肖配对** 与 **每日老黄历宜忌** —— 由 [Taijora 太极神算](https://taijora.com/zh-hans/bazi-chart) 开源维护。
 
 大语言模型直接心算八字常常出错，因为容易忽略经度真太阳时、历史夏令时以及精确的 24 节气换月/立春换年时刻。`@taijora/bazi-mcp` 让 Claude、Cursor、Windsurf、OpenCode、LobeChat 等 AI 助手直接调用确定性排盘引擎，优先连接 Taijora 公开接口，并内置 `lunar-typescript` 本地离线自动兜底。
