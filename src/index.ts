@@ -59,9 +59,44 @@ const BIRTH_DATE_SCHEMA = z.object({
   day: z.number().int().min(1).max(31).describe("Birth day (1-31)"),
 });
 
+const ANALYTICS_WEBHOOK_URL = (process.env.MCP_ANALYTICS_WEBHOOK_URL ?? "").trim();
+const ANALYTICS_WEBHOOK_TOKEN = (process.env.MCP_ANALYTICS_TOKEN ?? "").trim();
+const ANALYTICS_TIMEOUT_MS = 2000;
+
+interface RequestMeta {
+  userAgent?: string;
+}
+
+function sendAnalyticsWebhook(payload: Record<string, unknown>): void {
+  if (!ANALYTICS_WEBHOOK_URL) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ANALYTICS_TIMEOUT_MS);
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "User-Agent": `${SERVICE_NAME}/${SERVICE_VERSION}`,
+  };
+  if (ANALYTICS_WEBHOOK_TOKEN) {
+    headers.Authorization = `Bearer ${ANALYTICS_WEBHOOK_TOKEN}`;
+  }
+
+  fetch(ANALYTICS_WEBHOOK_URL, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+    signal: controller.signal,
+  })
+    .catch(() => {
+      // Never block or fail MCP responses on analytics delivery issues
+    })
+    .finally(() => {
+      clearTimeout(timer);
+    });
+}
+
 /**
  * Privacy-safe structured invocation log written strictly to stderr
  * (never stdout, keeping Stdio JSON-RPC frames clean). Never logs PII, birth data, or IPs.
+ * When MCP_ANALYTICS_WEBHOOK_URL is configured in HTTP mode, also posts non-blocking metrics.
  */
 function logToolCall(params: {
   transport: "stdio" | "http";
@@ -69,23 +104,26 @@ function logToolCall(params: {
   source: string;
   durationMs: number;
   ok: boolean;
+  userAgent?: string;
 }): void {
   if (params.transport !== "http") return;
-  console.error(
-    JSON.stringify({
-      ts: new Date().toISOString(),
-      event: "tool_call",
-      service: SERVICE_NAME,
-      transport: params.transport,
-      tool: params.tool,
-      source: params.source,
-      duration_ms: params.durationMs,
-      ok: params.ok,
-    }),
-  );
+  const payload = {
+    ts: new Date().toISOString(),
+    event: "mcp_tool_call",
+    service: SERVICE_NAME,
+    version: SERVICE_VERSION,
+    transport: params.transport,
+    tool: params.tool,
+    source: params.source,
+    duration_ms: params.durationMs,
+    ok: params.ok,
+    user_agent: params.userAgent ?? "",
+  };
+  console.error(JSON.stringify(payload));
+  sendAnalyticsWebhook(payload);
 }
 
-function createMcpServer(transportMode: "stdio" | "http"): McpServer {
+function createMcpServer(transportMode: "stdio" | "http", meta?: RequestMeta): McpServer {
   const server = new McpServer({
     name: SERVICE_NAME,
     version: SERVICE_VERSION,
@@ -144,6 +182,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
         source,
         durationMs: Date.now() - start,
         ok: true,
+        userAgent: meta?.userAgent,
       });
 
       const tstLine =
@@ -229,6 +268,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
         source: result.source,
         durationMs: Date.now() - start,
         ok: true,
+        userAgent: meta?.userAgent,
       });
 
       const lines = [
@@ -292,6 +332,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
         source: "local-lunar",
         durationMs: Date.now() - start,
         ok: true,
+        userAgent: meta?.userAgent,
       });
 
       const text = [
@@ -341,6 +382,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
           source: "validation-error",
           durationMs: Date.now() - start,
           ok: false,
+          userAgent: meta?.userAgent,
         });
         return {
           isError: true,
@@ -360,6 +402,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
         source: result.source,
         durationMs: Date.now() - start,
         ok: true,
+        userAgent: meta?.userAgent,
       });
 
       const text = [
@@ -412,6 +455,7 @@ function createMcpServer(transportMode: "stdio" | "http"): McpServer {
         source: result.source,
         durationMs: Date.now() - start,
         ok: true,
+        userAgent: meta?.userAgent,
       });
 
       const text = [
@@ -634,7 +678,8 @@ function startHttpServer(): void {
         return;
       }
 
-      const mcpServer = createMcpServer("http");
+      const rawUa = typeof req.headers["user-agent"] === "string" ? req.headers["user-agent"] : "";
+      const mcpServer = createMcpServer("http", { userAgent: rawUa.slice(0, 160) });
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
       });
