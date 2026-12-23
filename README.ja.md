@@ -8,11 +8,11 @@
 [![Cursor にワンクリック追加](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
 [![VS Code にインストール](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
 
-**四柱推命（八字 / BaZi）** のための高精度 Model Context Protocol (MCP) サーバー＆ Agent Skills。**真太陽時補正（歴史的サマータイム対応）**、**二十四節気による正確な節入り境界**、**十二支相性診断**、**通書・老黄暦（吉凶日）** をサポート —— [Taijora](https://taijora.com/ja/bazi-chart) 製。
+**四柱推命（八字 / BaZi）** のための高精度 Model Context Protocol (MCP) サーバー＆ Agent Skills。**真太陽時補正（歴史的サマータイム対応）**、**二十四節気による正確な節入り境界**、**十二支相性診断**、**通書・老黄暦（吉凶日）** をサポート —— [Taijora 四柱推命 無料命式計算](https://taijora.com/ja) 製。
 
 一般的な LLM は、経度による真太陽時補正や正確な二十四節気（立春・節入り時刻）を無視して命式を誤計算しがちです。`@taijora/bazi-mcp` を使うことで、Claude、Cursor、Windsurf、OpenCode、LobeChat などの AI エージェントから確定的な四柱推命データ（Taijora 公開 API + `lunar-typescript` オフラインフォールバック）を安全に利用できます。
 
-ブラウザでインタラクティブな命式表や本格的な鑑定書をご覧になりたい方は、[四柱推命 命式計算ツール](https://taijora.com/ja/bazi-chart) または [四柱推命 総合人生鑑定書](https://taijora.com/ja/bazi-report/life-book) をお試しください。
+ブラウザでインタラクティブな命式表や本格的な鑑定書をご覧になりたい方は、[四柱推命 無料命式スタジオ（トップ）](https://taijora.com/ja)、[四柱推命 詳細命式表（通変星・大運）](https://taijora.com/ja/bazi-chart)、または [四柱推命 総合人生鑑定書](https://taijora.com/ja/bazi-report/life-book) をお試しください。
 
 ## クイックスタート
 
@@ -77,11 +77,15 @@ npx skills add taijora/bazi-mcp
 ### 5. `get_chinese_almanac`（通書・老黄暦 毎日の吉凶）
 指定日（`YYYY-MM-DD`、デフォルトは当日）の旧暦、年月日干支、冲煞（相冲する干支と方位）、宜（向いていること）、忌（避けるべきこと）を取得します。
 
-## 正確な命式から本格的な四柱推命鑑定へ
+## 東洋占術ツール群＆本格四柱推命レポート
 
-本オープンソース MCP は確定的な命式・暦計算を担います。用神（喜神・忌神）の精密判断、仕事運・財運、月ごとの運気推移、パートナーとの深い相性鑑定は Taijora Web プラットフォームをご利用ください：
+本オープンソース MCP は確定的な命式・暦計算を担います。用神（喜神・忌神）の精密判断、紫微斗数、六爻占術、パートナーとの深い相性鑑定は Taijora Web プラットフォームをご利用ください：
 
-- **[四柱推命 命式計算ツール](https://taijora.com/ja/bazi-chart)** —— 無料のインタラクティブ命式表＆真太陽時対応
+- **[四柱推命 無料命式計算（トップ）](https://taijora.com/ja)** —— 真太陽時対応の無料四柱推命スタジオ
+- **[四柱推命 詳細命式表（通変星・大運）](https://taijora.com/ja/bazi-chart)** —— 蔵干・通変星・大運のインタラクティブ命式盤
+- **[紫微斗数 無料命盤作成](https://taijora.com/ja/tools/ziwei-chart)** —— 十二宮・主星配置と四化星の精密命盤
+- **[六爻占術（断易）無料ツール](https://taijora.com/ja/tools/liuyao)** —— 具体的な質問に対する六爻卦の算出
+- **[旧暦・二十四節気 変換ツール（英語）](https://taijora.com/en/tools/lunar-converter)** —— 西暦・旧暦・節入り時刻の変換
 - **[四柱推命 総合人生鑑定書](https://taijora.com/ja/bazi-report/life-book)** —— 用神・性格・仕事・財運・大運を網羅した詳細レポート
 - **[2027 年 丁未 流年運勢レポート](https://taijora.com/ja/bazi-report/fortune-2027)** —— 2027 年の月別運勢・仕事・財運・恋愛アドバイス
 - **[四柱推命 相性・シナストリー鑑定](https://taijora.com/ja/bazi-report/affinity-synastry)** —— 日柱（配偶者宮）と五行バランスによる本格相性診断
@@ -109,4 +113,4 @@ curl http://127.0.0.1:3100/health
 
 ## ライセンス
 
-MIT © [Taijora](https://taijora.com/ja/bazi-chart)
+MIT © [Taijora](https://taijora.com/ja)

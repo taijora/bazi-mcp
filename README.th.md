@@ -8,11 +8,11 @@
 [![ติดตั้งใน Cursor](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
 [![ติดตั้งใน VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
 
-เซิร์ฟเวอร์ Model Context Protocol (MCP) และ Agent Skills สำหรับ **ดวงจีนโป๊ยหยี่สี่เถียว (BaZi / Four Pillars of Destiny)** ที่แม่นยำ รองรับ **การคำนวณเวลาสุริยคติแท้ (True Solar Time)**, **24 สารทจีน (Solar Terms)**, **ดูดวงสมพงศ์ 12 นักษัตร** และ **ปฏิทินฤกษ์จีนประจำวัน (Chinese Almanac)** — พัฒนาโดย [Taijora](https://taijora.com/th/bazi-chart)
+เซิร์ฟเวอร์ Model Context Protocol (MCP) และ Agent Skills สำหรับ **ดวงจีนโป๊ยหยี่สี่เถียว (BaZi / Four Pillars of Destiny)** ที่แม่นยำ รองรับ **การคำนวณเวลาสุริยคติแท้ (True Solar Time)**, **24 สารทจีน (Solar Terms)**, **ดูดวงสมพงศ์ 12 นักษัตร** และ **ปฏิทินฤกษ์จีนประจำวัน (Chinese Almanac)** — พัฒนาโดย [Taijora คำนวณดวงจีน BaZi ฟรี](https://taijora.com/th)
 
 โมเดล AI ทั่วไปมักคำนวณผังดวงจีนผิดพลาดเพราะไม่ได้ปรับเวลาสุริยคติแท้ตามลองจิจูดและไม่ได้ตัดเดือน/ปีตามเวลาสารทจีนจริง `@taijora/bazi-mcp` ช่วยให้ Claude, Cursor, Windsurf, OpenCode และ LobeChat เรียกผลลัพธ์ที่แม่นยำผ่าน API สาธารณะของ Taijora พร้อมระบบคำนวณออฟไลน์สำรองด้วย `lunar-typescript`
 
-หากต้องการดูผังดวงแบบอินเทอร์แอกทีฟหรืออ่านรายงานวิเคราะห์ดวงเชิงลึก สามารถใช้งาน [เครื่องมือผูกดวงจีน BaZi ฟรี](https://taijora.com/th/bazi-chart) หรือดู [รายงานวิเคราะห์ชีวิต BaZi ฉบับสมบูรณ์](https://taijora.com/th/bazi-report/life-book)
+หากต้องการดูผังดวงแบบอินเทอร์แอกทีฟหรืออ่านรายงานวิเคราะห์ดวงเชิงลึก สามารถเริ่มต้นที่ [หน้าหลักผูกดวงจีน BaZi ฟรี](https://taijora.com/th), ดูตารางเต็มที่ [ผังดวงจีน 4 เสาและสิบเทพ](https://taijora.com/th/bazi-chart) หรืออ่าน [รายงานวิเคราะห์ชีวิต BaZi ฉบับสมบูรณ์](https://taijora.com/th/bazi-report/life-book)
 
 ## เริ่มต้นใช้งานอย่างรวดเร็ว
 
@@ -77,11 +77,15 @@ npx skills add taijora/bazi-mcp
 ### 5. `get_chinese_almanac` (ปฏิทินฤกษ์จีนประจำวัน)
 ค้นหาข้อมูลวันตามจันทรคติจีน ราศีปี/เดือน/วัน ทิศและนักษัตรชงประจำวัน กิจกรรมที่ควรทำ (宜) และควรหลีกเลี่ยง (忌)
 
-## จากผังดวงที่แม่นยำสู่รายงานวิเคราะห์เชิงลึก
+## เครื่องมือโหราศาสตร์จีนและรายงานวิเคราะห์เชิงลึก
 
-MCP โอเพนซอร์สนี้ดูแลการคำนวณผังดวงและปฏิทินอย่างแม่นยำ หากต้องการวิเคราะห์ธาตุให้คุณ (Yong Shen), แนวทางอาชีพการเงิน, ดวงรายเดือน และความสมพงศ์เชิงลึก แนะนำใช้งานบนเว็บ Taijora:
+MCP โอเพนซอร์สนี้ดูแลการคำนวณผังดวงและปฏิทินอย่างแม่นยำ หากต้องการวิเคราะห์ธาตุให้คุณ (Yong Shen), ดวงจื่อเว่ยโต่วซู่, เสี่ยงทายอี้จิง และความสมพงศ์เชิงลึก แนะนำใช้งานบนเว็บ Taijora:
 
-- **[เครื่องมือผูกดวงจีน BaZi ฟรี](https://taijora.com/th/bazi-chart)** — ดูผัง 4 เสา เวลาสุริยคติแท้ และสิบเทพแบบอินเทอร์แอกทีฟ
+- **[คำนวณดวงจีน BaZi ฟรี (หน้าหลัก)](https://taijora.com/th)** — ระบบผูกดวงโป๊ยหยี่สี่เถียวพร้อมปรับเวลาสุริยคติแท้
+- **[ตารางผังดวงจีน BaZi 4 เสาและสิบเทพ](https://taijora.com/th/bazi-chart)** — ดูผัง 4 เสา ราศีแฝง และวัยจรแบบอินเทอร์แอกทีฟ
+- **[ผูกดวงจื่อเว่ยโต่วซู่ (Zi Wei Dou Shu) ฟรี](https://taijora.com/en/tools/ziwei-chart)** — ผังดวงดาว 12 เรือนชะตา
+- **[เสี่ยงทายอี้จิง 6 เส้น (Liu Yao) ฟรี](https://taijora.com/en/tools/liuyao)** — วิเคราะห์แนวโน้มเหตุการณ์เฉพาะเรื่อง
+- **[แปลงปฏิทินจันทรคติจีนและ 24 สารทจีน](https://taijora.com/en/tools/lunar-converter)** — เทียบวันสากลและวันจันทรคติจีนอย่างแม่นยำ
 - **[รายงานวิเคราะห์ชีวิต BaZi ฉบับสมบูรณ์](https://taijora.com/th/bazi-report/life-book)** — เจาะลึกธาตุให้คุณ การงาน การเงิน ความรัก และวัยจรตลอดชีวิต
 - **[รายงานดวงชะตาประจำปี 2027](https://taijora.com/th/bazi-report/fortune-2027)** — คำแนะนำรายเดือนปี 2027 แพะไฟ (Ding Wei)
 - **[รายงานความสมพงศ์ความรักและคู่ครอง BaZi](https://taijora.com/th/bazi-report/affinity-synastry)** — วิเคราะห์เสาวันเกิดและเบญจธาตุของคนทั้งสองอย่างละเอียด
@@ -109,4 +113,4 @@ curl http://127.0.0.1:3100/health
 
 ## สัญญาอนุญาต
 
-MIT © [Taijora](https://taijora.com/th/bazi-chart)
+MIT © [Taijora](https://taijora.com/th)

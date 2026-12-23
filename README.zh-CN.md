@@ -8,11 +8,11 @@
 [![一键安装到 Cursor](https://img.shields.io/badge/Cursor-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
 [![安装到 VS Code](https://img.shields.io/badge/VS%20Code-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
 
-精准的 **八字排盘（四柱命理）** Model Context Protocol (MCP) 服务器与 Agent Skills，支持 **真太阳时校正（含历史夏令时）**、**二十四节气交节边界**、**十二生肖配对** 与 **每日老黄历宜忌** —— 由 [Taijora 太极神算](https://taijora.com/zh-hans/bazi-chart) 开源维护。
+精准的 **八字排盘（四柱命理）** Model Context Protocol (MCP) 服务器与 Agent Skills，支持 **真太阳时校正（含历史夏令时）**、**二十四节气交节边界**、**十二生肖配对** 与 **每日老黄历宜忌** —— 由 [Taijora 免费八字排盘](https://taijora.com/zh-hans) 开源维护。
 
 大语言模型直接心算八字常常出错，因为容易忽略经度真太阳时、历史夏令时以及精确的 24 节气换月/立春换年时刻。`@taijora/bazi-mcp` 让 Claude、Cursor、Windsurf、OpenCode、LobeChat 等 AI 助手直接调用确定性排盘引擎，优先连接 Taijora 公开接口，并内置 `lunar-typescript` 本地离线自动兜底。
 
-想直接在网页可视化排盘或查看完整深度命书？欢迎体验 [免费八字排盘工具](https://taijora.com/zh-hans/bazi-chart) 或查看 [八字终身深度命书](https://taijora.com/zh-hans/bazi-report/life-book)。
+想直接在网页可视化排盘或查看完整深度命书？欢迎访问 [免费八字排盘首页](https://taijora.com/zh-hans)、打开 [四柱命盘与十神大运详盘](https://taijora.com/zh-hans/bazi-chart) 或查看 [八字终身深度命书](https://taijora.com/zh-hans/bazi-report/life-book)。
 
 ## 快速开始
 
@@ -77,12 +77,16 @@ npx skills add taijora/bazi-mcp
 ### 5. `get_chinese_almanac`（每日老黄历宜忌查询）
 查询指定日期（`YYYY-MM-DD`，默认当天）的农历、年月日干支、值日冲煞、黄道吉日状态、宜（Yi）与忌（Ji）。
 
-## 从精准排盘到深度八字报告
+## 在线术数排盘工具矩阵与深度报告
 
-本开源 MCP 负责提供确定性的排盘与历法数据；如需进一步判定喜用神、格局旺衰、事业财运蓝图、流月节点与伴侣合盘，请访问 Taijora 网页端：
+本开源 MCP 负责提供确定性的排盘与历法数据；如需进一步判定喜用神、紫微十二宫、六爻断事与伴侣合盘，请访问 Taijora 网页端：
 
-- **[免费八字排盘工具](https://taijora.com/zh-hans/bazi-chart)** —— 在线可视化四柱、真太阳时与十神排盘
+- **[免费八字排盘主站](https://taijora.com/zh-hans)** —— 在线真太阳时八字算命与四柱排盘入口
+- **[八字四柱命盘与十神大运详盘](https://taijora.com/zh-hans/bazi-chart)** —— 完整十神、藏干、神煞与大运排盘
 - **[真太阳时换算工具](https://taijora.com/zh-hans/true-solar-time)** —— 经度与均时差精确校正、跨时辰检测
+- **[免费紫微斗数排盘](https://taijora.com/zh-hans/tools/ziwei-chart)** —— 十二宫星曜与四化飞星命盘
+- **[免费六爻排盘起卦](https://taijora.com/zh-hans/tools/liuyao)** —— 纳甲装卦、世应六亲与单事吉凶推演
+- **[阴阳历与二十四节气转换器](https://taijora.com/zh-hans/tools/lunar-converter)** —— 公历、农历与精确节气换算
 - **[八字终身深度命书](https://taijora.com/zh-hans/bazi-report/life-book)** —— 多章节个性化喜用神、事业财富与大运深度解析
 - **[2027 丁未流年运势报告](https://taijora.com/zh-hans/bazi-report/fortune-2027)** —— 2027 火羊年逐月事业、财运与感情指南
 - **[八字合婚与情感契合报告](https://taijora.com/zh-hans/bazi-report/affinity-synastry)** —— 双方日柱夫妻宫与五行喜用深层合盘
@@ -110,4 +114,4 @@ curl http://127.0.0.1:3100/health
 
 ## 开源协议
 
-MIT © [Taijora](https://taijora.com/zh-hans/bazi-chart)
+MIT © [Taijora](https://taijora.com/zh-hans)

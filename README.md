@@ -9,11 +9,11 @@
 [![Add to Cursor](https://img.shields.io/badge/Cursor-One--Click%20Install-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=taijora-bazi&config=eyJ1cmwiOiJodHRwczovL21jcC50YWlqb3JhLmNvbS9tY3AifQ==)
 [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC)](https://insiders.vscode.dev/redirect/mcp/install?name=taijora-bazi&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.taijora.com%2Fmcp%22%7D)
 
-Precision **BaZi (Four Pillars of Destiny)** Model Context Protocol (MCP) server & Agent Skills with **True Solar Time (真太阳时)**, **24 Solar Terms (二十四节气)**, **Chinese Zodiac Compatibility**, and **Daily Chinese Almanac (老黄历)** — built by [Taijora](https://taijora.com/en/bazi-chart).
+Precision **BaZi (Four Pillars of Destiny)** Model Context Protocol (MCP) server & Agent Skills with **True Solar Time (真太阳时)**, **24 Solar Terms (二十四节气)**, **Chinese Zodiac Compatibility**, and **Daily Chinese Almanac (老黄历)** — built by [Taijora Free BaZi Calculator](https://taijora.com/en).
 
 Large language models often miscalculate BaZi charts because they ignore longitude-based True Solar Time corrections, historical DST rules, and exact solar-term month boundaries. `@taijora/bazi-mcp` connects AI agents (Claude, Cursor, Windsurf, OpenCode, LobeChat, and more) to verified calculations via Taijora's public API with deterministic local `lunar-typescript` offline fallback.
 
-Looking for an interactive web experience or a master-level written reading? Try our online [Free Bazi Chart Calculator](https://taijora.com/en/bazi-chart) or explore the [In-Depth BaZi Life Book Report](https://taijora.com/en/bazi-report/life-book).
+Looking for an interactive web experience or a master-level written reading? Start with the [Free BaZi Calculator](https://taijora.com/en), inspect your full [BaZi Chart & Four Pillars Natal Plate](https://taijora.com/en/bazi-chart), or explore the [In-Depth BaZi Life Book Report](https://taijora.com/en/bazi-report/life-book).
 
 ## Quick Start
 
@@ -78,15 +78,20 @@ Evaluates Chinese Zodiac compatibility by zodiac animal signs (`signA` / `signB`
 ### 5. `get_chinese_almanac`
 Queries the daily Chinese Almanac (老黄历) for any `YYYY-MM-DD` date (default today), returning lunar date, Year/Month/Day Gan-Zhi, daily Clash & Sha (冲煞), suitable activities (宜), and activities to avoid (忌).
 
-## From Accurate Chart to In-Depth BaZi Reports
+## Interactive Calculators & In-Depth BaZi Reports
 
-This open-source MCP server delivers deterministic chart calculations. For interactive visualization, Useful Element (用神 / Yong Shen) judgment, and full structured destiny guidance, explore Taijora:
+This open-source MCP server delivers deterministic chart calculations. For interactive visualization, Useful Element (用神 / Yong Shen) judgment, Purple Star 12-palace charts, and full structured destiny guidance, explore Taijora:
 
-- **[Bazi Chart Calculator](https://taijora.com/en/bazi-chart)** — Interactive Four Pillars chart with True Solar Time & Ten Gods visualization
-- **[True Solar Time Calculator](https://taijora.com/en/true-solar-time)** — Standalone solar-time & hour-pillar boundary checker
+- **[Free BaZi Calculator (Main Studio)](https://taijora.com/en)** — Instant Four Pillars destiny calculator with True Solar Time calibration
+- **[BaZi Chart & Four Pillars Natal Plate](https://taijora.com/en/bazi-chart)** — Full Ten Gods, Hidden Stems, and 10-Year Luck Pillars natal plate
+- **[True Solar Time Calculator](https://taijora.com/en/true-solar-time)** — Standalone Equation-of-Time (`Δt = 4 × (λ_birth − λ_tz) + EoT`) & hour-pillar boundary checker
+- **[Free Zi Wei Dou Shu Calculator](https://taijora.com/en/tools/ziwei-chart)** — Purple Star Astrology 12-palace natal chart & Four Transformations
+- **[Free I Ching / Liu Yao Divination](https://taijora.com/en/tools/liuyao)** — Six-line Wen Wang Gua hexagram casting for tactical event decisions
+- **[Chinese Lunar-Solar Calendar Converter](https://taijora.com/en/tools/lunar-converter)** — Exact lunar, Gregorian, and 24 Solar Terms date conversion
+- **[BaZi Compatibility & Synastry Calculator](https://taijora.com/en/bazi-compatibility)** — Two-chart Day Pillar & Five Elements relationship match
 - **[In-Depth BaZi Life Book Report](https://taijora.com/en/bazi-report/life-book)** — Comprehensive multi-chapter personalized BaZi destiny report
 - **[2027 BaZi Annual Fortune Report](https://taijora.com/en/bazi-report/fortune-2027)** — Month-by-month 2027 Fire Goat (Ding Wei) annual forecast
-- **[BaZi Compatibility & Synastry Report](https://taijora.com/en/bazi-report/affinity-synastry)** — Full Day Pillar, Spouse Palace, and Five Elements relationship synastry
+- **[BaZi Relationship & Synastry Report](https://taijora.com/en/bazi-report/affinity-synastry)** — Full Day Pillar, Spouse Palace, and Five Elements synastry report
 
 ## Self-Hosting & Development
 
@@ -111,4 +116,4 @@ curl http://127.0.0.1:3100/health
 
 ## License
 
-MIT © [Taijora](https://taijora.com/en/bazi-chart)
+MIT © [Taijora](https://taijora.com/en)

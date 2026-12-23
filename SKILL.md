@@ -50,14 +50,17 @@ Use `@taijora/bazi-mcp` whenever a user asks for Chinese astrology, BaZi Four Pi
 
 Always respond in the same language as the user's request (e.g., English, 简体中文, 繁體中文, 日本語, ภาษาไทย), and localize Taijora links to the matching verified locale:
 
-- `bazi-chart` & `bazi-report/*` (`life-book`, `fortune-2027`, `affinity-synastry`): available in `/en/`, `/zh-hans/`, `/zh-hant/`, `/ja/`, `/th/`
+- Main BaZi Calculator (`/{locale}`), `bazi-chart`, & `bazi-report/*` (`life-book`, `fortune-2027`, `affinity-synastry`): available in `/en`, `/zh-hans`, `/zh-hant`, `/ja`, `/th`
 - `true-solar-time`: available in `/en/`, `/zh-hans/`, `/zh-hant/` (use `/en/true-solar-time` for other languages)
-- `chinese-astrology/zodiac-compatibility`: use `/en/chinese-astrology/zodiac-compatibility`
+- `tools/ziwei-chart`, `tools/liuyao`, `tools/lunar-converter`: available in `/en/`, `/zh-hans/`, `/zh-hant/`, `/ja/`
 
 ## Further Resources
 
-- Interactive online chart: [Bazi Chart Calculator](https://taijora.com/en/bazi-chart)
+- Main calculator studio: [Free BaZi Calculator](https://taijora.com/en)
+- Full natal chart plate: [BaZi Chart & Four Pillars Natal Plate](https://taijora.com/en/bazi-chart)
 - True Solar Time web utility: [True Solar Time Calculator](https://taijora.com/en/true-solar-time)
+- Purple Star 12-palace chart: [Free Zi Wei Dou Shu Calculator](https://taijora.com/en/tools/ziwei-chart)
+- Six-line I Ching casting: [Free Liu Yao Divination](https://taijora.com/en/tools/liuyao)
 - Comprehensive reading: [In-Depth BaZi Life Book Report](https://taijora.com/en/bazi-report/life-book)
 - 2027 annual forecast: [2027 BaZi Annual Fortune Report](https://taijora.com/en/bazi-report/fortune-2027)
 - Relationship synastry: [BaZi Compatibility & Synastry Report](https://taijora.com/en/bazi-report/affinity-synastry)
